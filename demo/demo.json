@@ -1,0 +1,373 @@
+{
+  "notice": "Demo data. Example MSP is a fictional company. Every connection, access level, rating and note here is made up, and none of it is a statement about the companies named.",
+  "collected": "2026-01-15",
+  "org": { "id": "example-msp", "name": "Example MSP" },
+  "vendors": [
+    {
+      "id": "microsoft", "name": "Microsoft", "category": "Email, files and sign-in",
+      "website": "https://microsoft.example.com/", "statusPages": ["https://status.example.com/microsoft-365", "https://status.example.com/entra-id"],
+      "securityPage": "https://microsoft.example.com/security", "securityContact": "security@microsoft.example.com", "supportContact": "555-0101, day and night",
+      "internal": "yes", "internalEvidence": "Made-up invoice of January 2026", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "stops", "whatStops": "Email, shared files and every sign-in",
+      "contract": {
+        "status": "In use", "owner": "Alex Example", "lastReviewed": "2026-01-05", "paymentEvidence": "Monthly invoice, January 2026", "hasContract": "yes", "contractTerm": "12 months",
+        "renewalDate": "2026-09-01", "noticePeriod": "30 days", "cost": "$1,000 a month", "contractLink": "https://docs.example.com/contracts/microsoft",
+        "diligenceLink": "https://docs.example.com/reviews/microsoft", "diligenceReviewDate": "2025-11-12", "notes": "Used for our own staff and resold to clients."
+      }
+    },
+    {
+      "id": "kaseya", "name": "Kaseya", "category": "Remote monitoring",
+      "website": "https://kaseya.example.com/", "statusPages": ["https://status.example.com/datto-rmm"], "securityPage": "https://kaseya.example.com/security",
+      "securityContact": "security@kaseya.example.com", "supportContact": "555-0102",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Part of the made-up care plan", "clientsUse": "yes",
+      "ifDown": "slows", "whatStops": "Updates and alerts for client computers wait",
+      "contract": { "status": "In use", "owner": "Sam Example", "lastReviewed": "2025-10-20", "hasContract": "yes", "contractTerm": "36 months", "renewalDate": "2027-03-01", "noticePeriod": "90 days", "cost": "$900 a month" }
+    },
+    {
+      "id": "connectwise", "name": "ConnectWise", "category": "Quotes",
+      "website": "https://connectwise.example.com/", "statusPages": ["https://status.example.com/quotes"], "securityContact": "security@connectwise.example.com", "supportContact": "555-0103",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Only our sales team uses it", "clientsUse": "no", "clientsUseEvidence": "Asked in January 2026",
+      "ifDown": "slows", "whatStops": "New quotes are written by hand",
+      "contract": { "status": "In use", "owner": "Robin Example", "lastReviewed": "2025-12-02", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-06-15", "noticePeriod": "60 days", "cost": "$200 a month" }
+    },
+    {
+      "id": "td-synnex", "name": "TD SYNNEX", "category": "Distributor",
+      "website": "https://td-synnex.example.com/", "statusPages": [], "noStatusPage": "None found on the made-up support site", "securityContact": "security@td-synnex.example.com",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up order list, 2025", "clientsUse": "no", "clientsUseEvidence": "Clients buy from us",
+      "holdsData": "yes", "ifDown": "nothing", "ifDownEvidence": "Orders can wait a day",
+      "contract": { "status": "In use", "owner": "Robin Example", "hasContract": "yes", "contractTerm": "Open account" }
+    },
+    {
+      "id": "adobe", "name": "Adobe", "category": "Documents and design",
+      "website": "https://adobe.example.com/", "statusPages": ["https://status.example.com/adobe"], "securityContact": "security@adobe.example.com",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "canAccess": "no", "accessEvidence": "It only signs our staff in", "ifDown": "nothing", "ifDownEvidence": "Files can be read without it",
+      "contract": { "status": "In use", "owner": "Robin Example", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-04-10", "cost": "$90 a month" }
+    },
+    {
+      "id": "halopsa", "name": "HaloPSA", "category": "Tickets and billing",
+      "website": "https://halopsa.example.com/", "statusPages": ["https://status.example.com/halopsa"], "securityPage": "https://halopsa.example.com/security",
+      "securityContact": "security@halopsa.example.com", "supportContact": "555-0106",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Only our staff uses it", "clientsUse": "no", "clientsUseEvidence": "Clients only see their own requests",
+      "ifDown": "stops", "whatStops": "Tickets, time entries and invoices",
+      "contract": { "status": "In use", "owner": "Alex Example", "lastReviewed": "2026-01-08", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-08-01", "noticePeriod": "60 days", "cost": "$700 a month" }
+    },
+    {
+      "id": "n-able", "name": "N-able", "category": "Backup",
+      "website": "https://n-able.example.com/", "statusPages": ["https://status.example.com/n-able"], "securityContact": "security@n-able.example.com",
+      "internal": "no", "internalEvidence": "Our own backups are elsewhere", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "slows", "whatStops": "Restores for some clients",
+      "contract": { "status": "In use for clients", "owner": "Sam Example", "hasContract": "yes", "contractTerm": "Monthly" }
+    },
+    {
+      "id": "sophos", "name": "Sophos", "category": "Computer protection",
+      "website": "https://sophos.example.com/", "statusPages": ["https://status.example.com/sophos"], "securityContact": "security@sophos.example.com", "supportContact": "555-0108",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "unknown",
+      "contract": { "status": "In use", "owner": "Sam Example", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-11-30" }
+    },
+    {
+      "id": "crowdstrike", "name": "CrowdStrike", "category": "Computer protection",
+      "website": "https://crowdstrike.example.com/", "statusPages": ["https://status.example.com/crowdstrike"], "securityContact": "security@crowdstrike.example.com",
+      "internal": "unknown", "soldToClients": "yes", "soldEvidence": "Made-up quote, December 2025", "clientsUse": "yes",
+      "ifDown": "slows", "whatStops": "Alerts for two clients",
+      "contract": { "status": "Trial for clients", "owner": "Sam Example", "hasContract": "unknown" }
+    },
+    {
+      "id": "sonicwall", "name": "SonicWall", "category": "Firewalls",
+      "website": "https://sonicwall.example.com/", "statusPages": ["https://status.example.com/sonicwall"], "securityContact": "security@sonicwall.example.com",
+      "internal": "no", "internalEvidence": "Not in our made-up office", "soldToClients": "yes", "soldEvidence": "Made-up order list, 2025", "clientsUse": "yes",
+      "ifDown": "nothing", "ifDownEvidence": "Firewalls keep working without the cloud page",
+      "contract": { "status": "In use for clients", "owner": "Sam Example", "hasContract": "yes" }
+    },
+    {
+      "id": "barracuda", "name": "Barracuda", "category": "Email filter",
+      "internal": "unknown", "soldToClients": "unknown", "clientsUse": "unknown",
+      "contract": { "status": "To be checked", "notes": "Named in an old made-up note. Nobody has confirmed it yet." }
+    },
+    {
+      "id": "proofpoint", "name": "Proofpoint", "category": "Email filter",
+      "website": "https://proofpoint.example.com/", "statusPages": ["https://status.example.com/proofpoint"], "securityContact": "security@proofpoint.example.com",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "slows", "whatStops": "Email arrives late",
+      "contract": { "status": "In use", "owner": "Alex Example", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-05-20" }
+    },
+    {
+      "id": "cofense", "name": "Cofense", "category": "Security awareness",
+      "website": "https://cofense.example.com/", "statusPages": ["https://status.example.com/cofense"], "securityContact": "security@cofense.example.com",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "nothing", "ifDownEvidence": "Training can wait",
+      "contract": { "status": "In use", "owner": "Robin Example", "hasContract": "yes", "contractTerm": "12 months" }
+    },
+    {
+      "id": "okta", "name": "Okta", "category": "Sign-in",
+      "website": "https://okta.example.com/", "statusPages": ["https://status.example.com/okta"], "securityContact": "security@okta.example.com",
+      "internal": "no", "internalEvidence": "Our staff signs in with Entra ID", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "yes", "clientsUseEvidence": "Example Dental Office signs in with it",
+      "isConnected": "no", "connectedEvidence": "Checked in January 2026", "holdsData": "no", "holdsEvidence": "Nothing of ours is there", "canAccess": "no", "accessEvidence": "It has no way into our systems"
+    },
+    {
+      "id": "dashlane", "name": "Dashlane", "category": "Passwords",
+      "website": "https://dashlane.example.com/", "statusPages": ["https://status.example.com/dashlane"], "securityPage": "https://dashlane.example.com/security", "securityContact": "security@dashlane.example.com",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "no", "clientsUseEvidence": "Asked in January 2026",
+      "topCall": "top", "topReason": "It opens every other system, so we check it first.", "ifDown": "stops", "whatStops": "Work that needs a shared password",
+      "contract": {
+        "status": "In use", "owner": "Alex Example", "lastReviewed": "2026-01-08", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-07-01", "cost": "$80 a month",
+        "credentials": [{ "id": "dashlane-owner", "title": "Example owner account", "purpose": "Emergency sign-in", "lastRotated": "2025-12-01" }]
+      }
+    },
+    {
+      "id": "acronis", "name": "Acronis", "category": "Backup",
+      "website": "https://acronis.example.com/", "statusPages": ["https://status.example.com/acronis"], "securityContact": "security@acronis.example.com",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "slows", "whatStops": "Restores wait",
+      "contract": { "status": "In use", "owner": "Sam Example", "hasContract": "yes", "contractTerm": "Monthly", "cost": "$300 a month" }
+    },
+    {
+      "id": "aws", "name": "AWS", "category": "Hosting",
+      "website": "https://aws.example.com/", "statusPages": ["https://status.example.com/aws"], "securityContact": "security@aws.example.com",
+      "internal": "yes", "soldToClients": "unknown", "clientsUse": "unknown",
+      "ifDown": "slows", "whatStops": "The archive of old files",
+      "contract": { "status": "In use", "owner": "Alex Example", "hasContract": "yes", "contractTerm": "Pay as you go" }
+    },
+    {
+      "id": "salesforce", "name": "Salesforce", "category": "Sales",
+      "website": "https://salesforce.example.com/", "statusPages": ["https://status.example.com/salesforce"], "securityContact": "security@salesforce.example.com",
+      "internal": "no", "internalEvidence": "Replaced by HubSpot in this made-up story, June 2025", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "no", "clientsUseEvidence": "Asked in January 2026",
+      "holdsData": "yes", "ifDown": "nothing", "ifDownEvidence": "Nobody uses it anymore",
+      "contract": { "status": "Ended, copy still to be deleted", "owner": "Robin Example", "hasContract": "no", "contractEvidence": "Ended on 2025-06-30" }
+    },
+    {
+      "id": "hubspot", "name": "HubSpot", "category": "Sales",
+      "website": "https://hubspot.example.com/", "statusPages": ["https://status.example.com/hubspot"], "securityContact": "security@hubspot.example.com",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "unknown",
+      "ifDown": "nothing", "ifDownEvidence": "Sales calls go on without it",
+      "contract": { "status": "In use", "owner": "Robin Example", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-06-30" }
+    },
+    {
+      "id": "slack", "name": "Slack", "category": "Chat",
+      "website": "https://slack.example.com/", "statusPages": ["https://status.example.com/slack"], "noSecurityPage": "None found on the made-up site",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "yes",
+      "ifDown": "slows", "whatStops": "Alerts arrive by email only",
+      "contract": { "status": "In use", "owner": "Sam Example", "hasContract": "yes", "contractTerm": "Monthly" }
+    },
+    {
+      "id": "dropbox", "name": "Dropbox", "category": "Files",
+      "website": "https://dropbox.example.com/", "statusPages": ["https://status.example.com/dropbox"], "noSecurityContact": "Asked in January 2026", "noSupportContact": "Clients ask for help themselves",
+      "internal": "no", "internalEvidence": "Our files are elsewhere", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "yes", "clientsUseEvidence": "Example Bakery shares recipes with it",
+      "isConnected": "no", "connectedEvidence": "Checked in January 2026", "holdsData": "no", "holdsEvidence": "Nothing of ours is there", "canAccess": "no", "accessEvidence": "It has no way into our systems"
+    },
+    {
+      "id": "ringcentral", "name": "RingCentral", "category": "Phones",
+      "website": "https://ringcentral.example.com/", "statusPages": ["https://status.example.com/ringcentral"], "securityContact": "security@ringcentral.example.com", "supportContact": "555-0122",
+      "internal": "yes", "soldToClients": "yes", "soldEvidence": "Made-up price list, 2026", "clientsUse": "yes",
+      "ifDown": "stops", "whatStops": "Calls from clients",
+      "contract": { "status": "In use", "owner": "Sam Example", "hasContract": "yes", "contractTerm": "24 months", "renewalDate": "2027-01-15" }
+    },
+    {
+      "id": "xero", "name": "Xero", "category": "Accounting",
+      "website": "https://xero.example.com/", "statusPages": ["https://status.example.com/xero"], "securityContact": "security@xero.example.com",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "no", "clientsUseEvidence": "Asked in January 2026",
+      "ifDown": "slows", "whatStops": "Invoices go out later",
+      "contract": { "status": "In use", "owner": "Robin Example", "hasContract": "yes", "contractTerm": "Monthly", "cost": "$60 a month" }
+    },
+    {
+      "id": "stripe", "name": "Stripe", "category": "Payments",
+      "website": "https://stripe.example.com/", "statusPages": ["https://status.example.com/stripe"], "securityContact": "security@stripe.example.com",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "no", "clientsUseEvidence": "Asked in January 2026",
+      "ifDown": "slows", "whatStops": "Card payments",
+      "contract": { "status": "In use", "owner": "Robin Example", "hasContract": "yes", "contractTerm": "Pay as you go" }
+    },
+    {
+      "id": "docusign", "name": "DocuSign", "category": "Signatures",
+      "website": "https://docusign.example.com/", "statusPages": ["https://status.example.com/docusign"], "securityContact": "security@docusign.example.com",
+      "internal": "yes", "soldToClients": "no", "soldEvidence": "Not in the made-up price list", "clientsUse": "no", "clientsUseEvidence": "Asked in January 2026",
+      "topCall": "out", "topReason": "We stop using it in March.", "ifDown": "nothing", "ifDownEvidence": "Contracts can be signed on paper",
+      "contract": { "status": "Ends in March 2026", "owner": "Robin Example", "hasContract": "yes", "renewalDate": "2026-03-31" }
+    },
+    {
+      "id": "example-remote-tools", "name": "Example Remote Tools", "category": "Remote support",
+      "website": "https://remote-tools.example.com/", "statusPages": ["https://status.example.com/remote-tools"], "securityPage": "https://remote-tools.example.com/security",
+      "securityContact": "security@remote-tools.example.com", "supportContact": "555-0126, day and night",
+      "internal": "yes", "internalEvidence": "Made-up invoice of January 2026", "soldToClients": "yes", "soldEvidence": "Part of the made-up care plan", "clientsUse": "yes", "clientsUseEvidence": "On client computers, checked in January 2026",
+      "ifDown": "slows", "whatStops": "Remote help. Staff has to visit instead.", "ifDownEvidence": "Asked in January 2026",
+      "contract": {
+        "status": "In use, breach reported on 2026-01-14", "owner": "Alex Example", "lastReviewed": "2025-09-30", "hasContract": "yes", "contractTerm": "12 months", "renewalDate": "2026-02-28", "noticePeriod": "30 days", "cost": "$250 a month",
+        "notes": "This vendor is invented too. In this story it reported a breach on 2026-01-14."
+      }
+    }
+  ],
+  "systems": [
+    { "id": "m365", "name": "Microsoft 365", "vendor": "microsoft" },
+    { "id": "entra", "name": "Entra ID", "vendor": "microsoft" },
+    { "id": "rmm", "name": "Datto RMM", "vendor": "kaseya" },
+    { "id": "quotes", "name": "ConnectWise CPQ", "vendor": "connectwise" },
+    { "id": "tickets", "name": "HaloPSA tickets", "vendor": "halopsa", "notes": "Every request from a client ends up here." },
+    { "id": "passwords", "name": "Dashlane vault", "vendor": "dashlane" },
+    { "id": "books", "name": "Xero books", "vendor": "xero" },
+    { "id": "remote-tools", "name": "Remote support console", "vendor": "example-remote-tools" },
+    { "id": "client-computers", "name": "Client computers", "canAccess": "unknown", "notes": "Computers at clients such as Example Bakery and Example Dental Office." },
+    { "id": "wall-screen", "name": "Office wall screen", "isConnected": "yes", "connectedEvidence": "It shows open tickets", "holdsData": "no", "holdsEvidence": "It only shows a web page", "canAccess": "no", "accessEvidence": "It has no account" }
+  ],
+  "connections": [
+    {
+      "id": "remote-computers", "vendor": "example-remote-tools", "name": "Remote control of client computers", "from": "remote-tools", "to": "client-computers", "flow": "both",
+      "dataTypes": ["screens", "files"], "accessLevel": "admin", "accessBy": "from", "accessDetail": "Staff can control a computer without anyone there.", "signIn": "Agent on each computer",
+      "turnOff": "1. In Datto RMM, run the job “Remove remote support”.\n2. In the console, open Admin > Agents and turn off new sessions.\n3. Check one computer: the agent is gone from its list of programs.",
+      "owner": "Alex Example", "lastUsed": "2026-01-14", "lastUsedEvidence": "Session list", "lastReviewed": "2025-09-30", "source": "Admin page", "confidence": "high",
+      "flags": ["over-privileged"], "finding": "Every technician can reach every client.", "priority": 1, "credentialLocation": "Example password vault, Remote tools folder",
+      "credentials": [{ "id": "remote-computers-key", "title": "Example agent key", "purpose": "Adds new computers", "lastRotated": "2025-08-15" }]
+    },
+    {
+      "id": "remote-tickets", "vendor": "example-remote-tools", "name": "Session notes to tickets", "from": "remote-tools", "to": "tickets", "flow": "forward",
+      "dataTypes": ["tickets", "time entries"], "accessLevel": "write", "accessBy": "from", "accessDetail": "Can read and change every ticket.", "signIn": "API key",
+      "turnOff": "In HaloPSA, open Configuration > Integrations and turn off the key “Remote notes”.", "owner": "Sam Example", "lastUsed": "2026-01-14", "lastUsedEvidence": "Integration log", "lastReviewed": "2025-09-30",
+      "source": "Admin page", "confidence": "high", "flags": ["over-privileged"], "finding": "It only needs to add notes.", "priority": 2
+    },
+    {
+      "id": "remote-signin", "vendor": "example-remote-tools", "name": "Staff sign-in to the console", "from": "remote-tools", "to": "entra", "flow": "reverse",
+      "dataTypes": ["names", "email addresses"], "accessLevel": "sign-in", "accessBy": "from", "signIn": "Single sign-on",
+      "turnOff": "In Entra ID, open Enterprise applications, choose the console and set “Enabled for users to sign in” to No.", "owner": "Alex Example", "lastUsed": "2026-01-15", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "remote-passwords", "vendor": "example-remote-tools", "name": "Password lookup in the console", "from": "remote-tools", "to": "passwords", "flow": "reverse",
+      "dataTypes": ["passwords"], "accessLevel": "user-read", "accessBy": "from", "accessDetail": "Reads what the signed-in technician can read.", "signIn": "OAuth",
+      "turnOff": "In Dashlane, open Integrations and remove the console.", "owner": "Alex Example", "lastUsed": "2025-11-03", "lastReviewed": "2025-09-30", "source": "Admin page", "confidence": "medium", "flags": ["unused"], "priority": 3
+    },
+    {
+      "id": "rmm-tickets", "vendor": "kaseya", "name": "Alerts to tickets", "from": "rmm", "to": "tickets", "flow": "both",
+      "dataTypes": ["alerts", "device names"], "accessLevel": "write", "accessBy": "from", "signIn": "API key", "turnOff": "In HaloPSA, turn off the key “Monitoring”.", "owner": "Sam Example", "lastUsed": "2026-01-15", "source": "Admin page", "confidence": "high"
+    },
+    {
+      "id": "rmm-computers", "vendor": "kaseya", "name": "Monitoring agent", "from": "rmm", "to": "client-computers", "flow": "both",
+      "dataTypes": ["device names", "software lists"], "accessLevel": "admin", "accessBy": "from", "signIn": "Agent on each computer", "turnOff": "In Datto RMM, turn off scripts for all sites, then remove the agents.", "owner": "Sam Example", "lastUsed": "2026-01-15", "source": "Admin page", "confidence": "high"
+    },
+    {
+      "id": "rmm-signin", "vendor": "kaseya", "name": "Staff sign-in to monitoring", "from": "rmm", "to": "entra", "flow": "reverse",
+      "dataTypes": ["names", "email addresses"], "accessLevel": "sign-in", "accessBy": "from", "signIn": "Single sign-on", "turnOff": "In Entra ID, turn off the app “Monitoring”.", "owner": "Alex Example", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "halo-mail", "vendor": "halopsa", "name": "Shared mailbox to tickets", "from": "tickets", "to": "m365", "flow": "both",
+      "dataTypes": ["email"], "accessLevel": "user-write", "accessBy": "from", "accessDetail": "Reads and sends as the help mailbox only.", "signIn": "OAuth", "turnOff": "In Entra ID, remove the consent of the app “Help mailbox”.", "owner": "Alex Example", "lastUsed": "2026-01-15", "lastReviewed": "2026-01-08", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "halo-signin", "vendor": "halopsa", "name": "Staff sign-in to tickets", "from": "tickets", "to": "entra", "flow": "reverse",
+      "dataTypes": ["names", "email addresses"], "accessLevel": "sign-in", "accessBy": "from", "signIn": "Single sign-on", "turnOff": "In Entra ID, turn off the app “Tickets”.", "owner": "Alex Example", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "halo-books", "vendor": "halopsa", "name": "Invoices to accounting", "from": "tickets", "to": "books", "flow": "forward",
+      "dataTypes": ["invoices", "client addresses"], "accessLevel": "write", "accessBy": "from", "signIn": "OAuth", "turnOff": "In Xero, open Connected apps and disconnect HaloPSA.", "owner": "Robin Example", "lastUsed": "2026-01-02", "source": "Connected apps page", "confidence": "high"
+    },
+    {
+      "id": "quotes-tickets", "vendor": "connectwise", "name": "Won quotes to tickets", "from": "quotes", "to": "tickets", "flow": "forward",
+      "dataTypes": ["quotes", "contacts"], "accessLevel": "user-write", "accessBy": "from", "signIn": "API key", "turnOff": "In HaloPSA, turn off the key “Quotes”.", "owner": "Robin Example", "lastUsed": "2026-01-12", "source": "Admin page", "confidence": "high"
+    },
+    {
+      "id": "synnex-quotes", "vendor": "td-synnex", "name": "Prices and stock for quotes", "from": "td-synnex", "to": "quotes", "flow": "forward",
+      "dataTypes": ["prices"], "accessLevel": "read", "accessBy": "to", "signIn": "API key", "turnOff": "In the quote settings, remove the distributor account.", "owner": "Robin Example", "source": "Settings page", "confidence": "high"
+    },
+    {
+      "id": "adobe-signin", "vendor": "adobe", "name": "Staff sign-in to Adobe", "from": "adobe", "to": "entra", "flow": "reverse",
+      "dataTypes": ["names", "email addresses"], "accessLevel": "sign-in", "accessBy": "from", "signIn": "Single sign-on", "turnOff": "In Entra ID, turn off the app “Documents”.", "owner": "Robin Example", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "n-able-tickets", "vendor": "n-able", "name": "Backup alerts to tickets", "from": "n-able", "to": "tickets", "flow": "forward",
+      "dataTypes": ["alerts"], "accessLevel": "write", "accessBy": "from", "signIn": "API key", "turnOff": "In HaloPSA, turn off the key “Backup alerts”.", "owner": "Sam Example", "source": "Admin page", "confidence": "medium"
+    },
+    {
+      "id": "sophos-tickets", "vendor": "sophos", "name": "Threat alerts to tickets", "from": "sophos", "to": "tickets", "flow": "forward",
+      "dataTypes": ["alerts"], "accessLevel": "user-write", "accessBy": "from", "signIn": "API key", "turnOff": "In HaloPSA, turn off the key “Threat alerts”.", "owner": "Sam Example", "lastUsed": "2026-01-13", "source": "Admin page", "confidence": "high"
+    },
+    {
+      "id": "sophos-computers", "vendor": "sophos", "name": "Protection agent", "from": "sophos", "to": "client-computers", "flow": "both",
+      "dataTypes": ["file names", "alerts"], "accessLevel": "admin", "accessBy": "from", "signIn": "Agent on each computer", "turnOff": "Turn off remote response under Global settings.", "owner": "Sam Example", "source": "Admin page", "confidence": "high"
+    },
+    {
+      "id": "crowdstrike-slack", "vendor": "crowdstrike", "name": "Threat alerts to chat", "from": "crowdstrike", "to": "slack", "flow": "forward",
+      "dataTypes": ["alerts"], "accessLevel": "unknown", "accessBy": "unknown", "signIn": "Webhook", "status": "unknown", "source": "Chat history", "confidence": "low"
+    },
+    {
+      "id": "proofpoint-mail", "vendor": "proofpoint", "name": "Incoming email filter", "from": "proofpoint", "to": "m365", "flow": "both",
+      "dataTypes": ["email"], "accessLevel": "read", "accessBy": "from", "signIn": "Mail connector", "turnOff": "Point the mail records back to Microsoft 365, then remove the connector.", "owner": "Alex Example", "lastUsed": "2026-01-15", "source": "Mail settings", "confidence": "high"
+    },
+    {
+      "id": "cofense-users", "vendor": "cofense", "name": "Staff list for training", "from": "cofense", "to": "entra", "flow": "reverse",
+      "dataTypes": ["names", "email addresses"], "accessLevel": "read", "accessBy": "from", "signIn": "OAuth", "turnOff": "In Entra ID, remove the consent of the app “Training”.", "owner": "Robin Example", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "dashlane-signin", "vendor": "dashlane", "name": "Staff sign-in to passwords", "from": "passwords", "to": "entra", "flow": "reverse",
+      "dataTypes": ["names", "email addresses"], "accessLevel": "sign-in", "accessBy": "from", "signIn": "Single sign-on", "turnOff": "In Entra ID, turn off the app “Passwords”.", "owner": "Alex Example", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "acronis-mail", "vendor": "acronis", "name": "Mailbox and file backup", "from": "acronis", "to": "m365", "flow": "reverse",
+      "dataTypes": ["email", "files"], "accessLevel": "unknown", "accessBy": "from", "signIn": "OAuth", "turnOff": "In Entra ID, remove the app “Backup”.", "owner": "Sam Example", "lastUsed": "2026-01-15", "source": "App list", "confidence": "medium"
+    },
+    {
+      "id": "aws-archive", "vendor": "aws", "name": "Archive of closed tickets", "from": "tickets", "to": "aws", "flow": "forward",
+      "dataTypes": ["tickets", "files"], "accessLevel": "write", "accessBy": "from", "signIn": "Access key", "turnOff": "In AWS, turn off the access key of the user “ticket-archive”.", "owner": "Alex Example", "lastUsed": "2025-12-31", "source": "Settings page", "confidence": "high"
+    },
+    {
+      "id": "salesforce-tickets", "vendor": "salesforce", "name": "Old contact sync", "from": "salesforce", "to": "tickets", "flow": "both",
+      "dataTypes": ["contacts"], "accessLevel": "write", "accessBy": "from", "signIn": "API key", "turnOff": "Done: the key was removed.", "owner": "Robin Example", "status": "disabled", "lastUsed": "2025-06-28", "source": "Admin page", "confidence": "high"
+    },
+    {
+      "id": "hubspot-tickets", "vendor": "hubspot", "name": "Contact sync", "from": "hubspot", "to": "tickets", "flow": "both",
+      "dataTypes": ["contacts"], "accessLevel": "user-write", "accessBy": "both", "signIn": "OAuth", "turnOff": "In HubSpot, open Connected apps and remove HaloPSA.", "owner": "Robin Example", "lastUsed": "2026-01-15", "source": "Connected apps page", "confidence": "high"
+    },
+    {
+      "id": "slack-tickets", "vendor": "slack", "name": "Ticket updates in chat", "from": "tickets", "to": "slack", "flow": "unknown",
+      "dataTypes": ["tickets"], "accessLevel": "user-write", "accessBy": "unknown", "signIn": "OAuth", "turnOff": "In Slack, remove the app “Tickets”.", "owner": "Sam Example", "source": "App list", "confidence": "medium"
+    },
+    {
+      "id": "ring-tickets", "vendor": "ringcentral", "name": "Caller names from tickets", "from": "ringcentral", "to": "tickets", "flow": "reverse",
+      "dataTypes": ["contacts", "phone numbers"], "accessLevel": "user-read", "accessBy": "from", "signIn": "OAuth", "turnOff": "In RingCentral, remove the ticket app.", "owner": "Sam Example", "lastUsed": "2026-01-15", "source": "App list", "confidence": "high"
+    },
+    {
+      "id": "stripe-books", "vendor": "stripe", "name": "Card payments to accounting", "from": "stripe", "to": "books", "flow": "forward",
+      "dataTypes": ["payments"], "accessLevel": "write", "accessBy": "from", "signIn": "OAuth", "turnOff": "In Xero, open Connected apps and disconnect Stripe.", "owner": "Robin Example", "lastUsed": "2026-01-14", "source": "Connected apps page", "confidence": "high"
+    },
+    {
+      "id": "docusign-quotes", "vendor": "docusign", "name": "Signed quotes", "from": "docusign", "to": "quotes", "flow": "both",
+      "dataTypes": ["quotes", "signatures"], "accessLevel": "read", "accessBy": "from", "signIn": "OAuth", "turnOff": "In the quote settings, turn off signatures.", "owner": "Robin Example", "status": "disabled", "lastUsed": "2025-12-10", "source": "Settings page", "confidence": "high"
+    },
+    {
+      "id": "screen-tickets", "vendor": "halopsa", "name": "Open tickets on the wall screen", "from": "tickets", "to": "wall-screen", "flow": "forward",
+      "dataTypes": ["ticket numbers"], "accessLevel": "read", "accessBy": "to", "signIn": "Private address", "turnOff": "In HaloPSA, delete the dashboard address.", "owner": "Sam Example", "source": "Admin page", "confidence": "high"
+    }
+  ],
+  "data": [
+    { "id": "mail", "system": "m365", "dataType": "Email", "contents": "Our mailboxes, with messages from clients", "sensitivity": "confidential", "about": "both", "evidence": "Made-up example", "counts": [{ "count": 48000, "on": "2026-01-15", "source": "Counted by hand", "by": "alex@example.com" }] },
+    { "id": "staff", "system": "entra", "dataType": "Staff accounts", "contents": "Names, email addresses and groups", "sensitivity": "internal", "about": "us", "evidence": "Made-up example", "counts": [{ "count": 12, "on": "2026-01-15", "source": "demo-pull" }] },
+    { "id": "devices", "system": "rmm", "dataType": "Device lists", "contents": "Names, software and update state of client computers", "sensitivity": "internal", "about": "clients", "evidence": "Made-up example", "counts": [{ "count": 310, "on": "2026-01-15", "source": "demo-pull" }] },
+    { "id": "quote-files", "system": "quotes", "dataType": "Quotes", "contents": "Prices and contacts", "sensitivity": "confidential", "about": "clients" },
+    { "id": "orders", "vendor": "td-synnex", "dataType": "Orders", "contents": "Delivery addresses of clients", "sensitivity": "internal", "about": "both" },
+    { "id": "ticket-list", "system": "tickets", "dataType": "Tickets", "contents": "Requests from clients such as Example Bakery", "sensitivity": "confidential", "about": "clients", "evidence": "Made-up example", "counts": [{ "count": 8100, "on": "2025-12-15", "source": "Counted by hand", "by": "alex@example.com" }, { "count": 8240, "on": "2026-01-15", "source": "demo-pull" }] },
+    { "id": "contacts", "system": "tickets", "dataType": "Contacts", "contents": "Names, phone numbers and email addresses", "sensitivity": "confidential", "about": "clients", "counts": [{ "count": 420, "on": "2026-01-15", "source": "demo-pull" }] },
+    { "id": "vault", "system": "passwords", "dataType": "Passwords", "contents": "Admin passwords of ours and of clients", "sensitivity": "restricted", "about": "both", "evidence": "Made-up example", "notes": "Kept encrypted by the vendor.", "counts": [{ "count": 950, "on": "2026-01-10", "source": "Counted by hand", "by": "alex@example.com" }] },
+    { "id": "backups", "vendor": "acronis", "dataType": "Backups", "contents": "Copies of mailboxes and files", "sensitivity": "restricted", "about": "both", "evidence": "Made-up example" },
+    { "id": "client-backups", "vendor": "n-able", "dataType": "Backups", "contents": "Copies of client servers", "sensitivity": "restricted", "about": "clients" },
+    { "id": "archive", "vendor": "aws", "dataType": "Closed tickets", "contents": "Tickets older than two years", "sensitivity": "confidential", "about": "clients" },
+    { "id": "old-contacts", "vendor": "salesforce", "dataType": "Contacts", "contents": "A copy from before the move", "sensitivity": "confidential", "about": "clients", "notes": "Ask the vendor to delete it." },
+    { "id": "leads", "vendor": "hubspot", "dataType": "Sales contacts", "contents": "People who asked for a quote", "sensitivity": "internal", "about": "us" },
+    { "id": "chat", "vendor": "slack", "dataType": "Messages", "contents": "Chat between staff", "sensitivity": "confidential", "about": "unknown" },
+    { "id": "calls", "vendor": "ringcentral", "dataType": "Call recordings", "contents": "Calls with clients, kept for 90 days", "sensitivity": "confidential", "about": "both" },
+    { "id": "invoices", "system": "books", "dataType": "Invoices", "contents": "Amounts and billing addresses", "sensitivity": "confidential", "about": "both" },
+    { "id": "payments", "vendor": "stripe", "dataType": "Payments", "contents": "Amounts and the last digits of cards", "sensitivity": "confidential", "about": "clients" },
+    { "id": "training", "vendor": "cofense", "dataType": "Training results", "contents": "Who opened a test email", "sensitivity": "internal", "about": "both" },
+    { "id": "filtered", "vendor": "proofpoint", "dataType": "Held email", "contents": "Messages that wait for a decision, kept for 14 days", "sensitivity": "confidential", "about": "both" },
+    { "id": "brochures", "vendor": "adobe", "dataType": "Brochures", "contents": "Files that anyone may see", "sensitivity": "public", "about": "us" },
+    { "id": "sessions", "system": "remote-tools", "dataType": "Session recordings", "contents": "Screens of client computers, kept for 30 days", "sensitivity": "confidential", "about": "clients", "evidence": "Made-up example", "counts": [{ "count": 640, "on": "2026-01-14", "source": "Counted by hand", "by": "alex@example.com" }] },
+    { "id": "session-devices", "system": "remote-tools", "dataType": "Device lists", "contents": "Names and addresses of client computers", "sensitivity": "internal", "about": "clients", "counts": [{ "count": 305, "on": "2026-01-14", "source": "demo-pull" }] }
+  ],
+  "reports": [
+    { "entity": "connection", "id": "cofense-users", "field": "accessLevel", "value": "write", "source": "demo-pull", "on": "2026-01-15" },
+    { "entity": "connection", "id": "acronis-mail", "field": "accessLevel", "value": "read", "source": "demo-pull", "on": "2026-01-15" },
+    { "entity": "vendor", "id": "barracuda", "field": "clientsUse", "value": "yes", "source": "demo-pull", "on": "2026-01-15" }
+  ],
+  "changes": [
+    { "entity": "connection", "id": "salesforce-tickets", "on": "2025-07-01", "by": "alex@example.com", "reason": "We moved to HubSpot", "fields": { "status": ["enabled", "disabled"] } },
+    { "entity": "connection", "id": "remote-computers", "on": "2025-09-30", "by": "alex@example.com", "reason": "Yearly review", "fields": { "lastReviewed": ["2024-09-12", "2025-09-30"], "priority": ["2", "1"] } },
+    { "entity": "vendor", "id": "dashlane", "on": "2026-01-08", "by": "alex@example.com", "reason": "It opens every other system, so we check it first.", "fields": { "topCall": ["points", "top"], "topReason": [null, "It opens every other system, so we check it first."] } },
+    { "entity": "vendor", "id": "docusign", "on": "2026-01-08", "by": "alex@example.com", "reason": "We stop using it in March.", "fields": { "topCall": ["points", "out"], "topReason": [null, "We stop using it in March."] } },
+    { "entity": "vendor", "id": "example-remote-tools", "on": "2026-01-14", "by": "alex@example.com", "reason": "Breach reported by the vendor", "fields": { "supportContact": [null, "555-0126, day and night"] } }
+  ]
+}

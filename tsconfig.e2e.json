@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // Its tests run in Node, with parts that run in the page.
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "tsBuildInfoFile": "./node_modules/.tmp/e2e.tsbuildinfo"
+  },
+  "include": ["playwright.config.ts", "playwright.demo.config.ts", "e2e", "demo"]
+}

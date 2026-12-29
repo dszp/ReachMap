@@ -1,0 +1,19 @@
+# Only what the build needs. A new file stays out until it is named here, so no local setting or data can get in.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!vite.config.ts
+!tsconfig*.json
+!LICENSE
+!THIRD-PARTY.md
+!index.html
+!public
+!migrations/*.sql
+!src
+!tools/build-client.ts
+!tools/build-node.ts
+src/server/client.gen.ts
+# These stay out wherever they are.
+**/.*
+**/*.db*

@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo"
+  },
+  "include": ["vite.config.ts", "vitest.config.ts", "src/shared", "src/server", "src/hosts/node", "test/node", "cli", "tools", "test/tools", "demo/pages.ts"]
+}

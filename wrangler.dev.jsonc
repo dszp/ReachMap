@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // For `pnpm dev` on this machine only. Never deploy it. Every value is made up.
+  "name": "vendor-map-dev",
+  // Checks the Host, then runs the real Worker.
+  "main": "src/hosts/cloudflare/dev.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  // Anyone who reaches the dev server is signed in, so only this machine may reach it.
+  // HTTPS because a browser then refuses any other name that points here: the certificate covers
+  // only localhost and 127.0.0.1. The Host check in dev.ts can be fooled (see its comment).
+  "dev": { "ip": "127.0.0.1", "local_protocol": "https" },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  },
+  // Stands in for Cloudflare Access. This person matches the `main` rule with the vars below.
+  "access": {
+    "dev": {
+      "aud": "dev-app",
+      "identity": {
+        "email": "alex@example.com",
+        "idp": { "id": "dev-main", "type": "azureAD" },
+        "groups": [{ "id": "dev-admins", "name": "Example admins" }]
+      }
+    }
+  },
+  "vars": {
+    "ACCESS_AUD": "dev-app",
+    "MAIN_IDP_ID": "dev-main",
+    "ADMIN_GROUP_ID": "dev-admins",
+    "ADMIN_EMAIL": "alex@example.com",
+    "BACKUP_IDP_ID": "dev-backup",
+    "BACKUP_ADMIN_EMAIL": "owner@example.com",
+    "AGENT_TOKEN_ID": "dev-agent.access"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vendor-map-dev",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

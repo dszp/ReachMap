@@ -1,0 +1,120 @@
+import { check } from './check.ts';
+import { expect, settle, test } from './test.ts';
+
+// What a vendor is to us.
+
+const MISMATCH = 'Marked as used only by clients, but connected to our systems. Every connection is disabled.';
+const CONTRACT = 'Marked as used only by clients, but we have a contract and data with it.';
+
+test('the list says what it leaves out, and a search leaves nothing out', async ({ page, isMobile }, { project }) => {
+  await page.goto('/');
+  await expect(page.getByText('3 vendors marked as clients only or not in use are not shown.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'ClientCo Example' })).toHaveCount(0);
+  await page.getByLabel('Show', { exact: true }).selectOption({ label: 'Used by clients' });
+  await expect(page.getByRole('status').filter({ hasText: /^\d+ vendors$/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Leftover Example' })).toHaveCount(0);
+  expect(new URL(page.url()).search).toBe('?show=clients');
+  const cutOff = await page.getByLabel('Show', { exact: true }).evaluate((select: HTMLSelectElement) => {
+    const { font, paddingLeft, paddingRight } = getComputedStyle(select);
+    const context = document.createElement('canvas').getContext('2d')!;
+    context.font = font;
+    return [...select.options].map((option) => option.text).filter((text) => context.measureText(text).width > select.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight));
+  });
+  expect(cutOff, 'each choice can be read').toEqual([]);
+  await check(page, 'relationship-clients', isMobile, project.name);
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'ClientCo Example' }), 'after a reload').toBeVisible();
+  await page.goto('/');
+  await page.getByLabel('Relationship', { exact: true }).selectOption({ label: 'Not in use' });
+  await expect(page.getByText('The filter “Relationship” ignores “Show”.')).toBeVisible();
+  for (const name of ['Retired Example', 'Leftover Example']) await expect(page.getByRole('link', { name })).toBeVisible();
+  await check(page, 'relationship-filter', isMobile, project.name);
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('client');
+  await expect(page.getByText(/^2 of \d+ vendors match$/)).toBeVisible();
+  await expect(page.getByText('This search ignores “Show”. Archived vendors are not searched. Select “Show archived” to include them.')).toBeVisible();
+  expect(new URL(page.url()).search, 'the text is not in the address').toBe('');
+  await check(page, 'relationship-search', isMobile, project.name);
+});
+test('its page and the lookup say it', async ({ page, isMobile }, { project }) => {
+  await page.goto('/vendors/mismatch');
+  await settle(page);
+  await expect(page.getByText(MISMATCH)).toBeVisible();
+  await check(page, 'relationship-mismatch', isMobile, project.name);
+  await page.goto('/vendors/contracted');
+  await expect(page.getByText(CONTRACT)).toBeVisible();
+  await page.goto('/vendors/clientco');
+  await expect(page.getByText('Only clients use this vendor.')).toBeVisible();
+  await settle(page);
+  await check(page, 'relationship-only', isMobile, project.name);
+  await page.getByRole('button', { name: /^Edit/ }).first().click();
+  for (const [label, value] of [['We use it', 'no'], ['We sell it to clients', 'no'], ['Clients use it', 'yes']] as const) await expect(page.getByLabel(label, { exact: true })).toHaveValue(value);
+  await check(page, 'relationship-form', isMobile, project.name);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.goto('/lookup');
+  // Part of a name, but not so little that nearly every vendor matches: reading that many results takes a busy machine seconds.
+  await page.getByRole('searchbox').fill('mism');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.getByText(MISMATCH)).toBeVisible();
+  await page.getByRole('searchbox').fill('contracted');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.getByText(CONTRACT)).toBeVisible();
+  await check(page, 'relationship-contract', isMobile, project.name);
+  await page.getByRole('searchbox').fill('client');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.getByText('Only clients use this vendor.')).toHaveCount(2);
+  await check(page, 'relationship-lookup', isMobile, project.name);
+});
+test('a source that reports otherwise keeps a vendor in the list, and takes back the all-clear', async ({ page, isMobile }, { project }) => {
+  const DISPUTED = 'Marked as used only by clients, but a source reports otherwise.';
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Disputed Example' })).toBeVisible();
+  await expect(page.getByText(DISPUTED)).toBeVisible();
+  await expect(page.getByText('demo-pull reported for We use it: Yes')).toBeVisible();
+  await check(page, 'relationship-disputed-list', isMobile, project.name);
+  await page.goto('/vendors/disputed');
+  await settle(page);
+  await expect(page.getByText(DISPUTED)).toBeVisible();
+  await expect(page.getByText('Marked as clients only', { exact: true })).toBeVisible();
+  await check(page, 'relationship-disputed-page', isMobile, project.name);
+  await page.goto('/lookup');
+  await page.getByRole('searchbox').fill('disputed');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.getByText(DISPUTED)).toBeVisible();
+  await expect(page.getByText('demo-pull reported for We use it: Yes, on 4 Jan 2026')).toBeVisible();
+  await check(page, 'relationship-disputed-lookup', isMobile, project.name);
+});
+test('all six groups can be told apart in a list, on a page and in a chart', async ({ page, isMobile }, { project }) => {
+  const LABELS = ['Internal and sold to clients', 'Internal', 'Sold to clients', 'Not known yet', 'Not in use', 'Clients only'];
+  await page.goto('/?show=all');
+  await settle(page);
+  const main = page.getByRole('main');
+  for (const label of LABELS) await expect(main.locator('td, li').getByText(label, { exact: true }).or(main.locator('td').filter({ hasText: new RegExp(`^${label}$`) })).first(), label).toBeVisible();
+  await check(page, 'relationship-list', isMobile, project.name);
+  await page.goto('/vendors/parentco');
+  await settle(page);
+  await expect(page.getByText('Internal', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('On the invoice of 2026-01-15')).toBeVisible();
+  await check(page, 'relationship-page', isMobile, project.name);
+  await page.goto('/vendors/leftover');
+  await expect(page.getByText('Marked as not in use, but connected to our systems. Remove what is left, or correct the mark.')).toBeVisible();
+  await page.goto('/systems/busy');
+  const names = page.getByRole('group', { name: /^Chart of/ }).getByRole('button', { name: /, vendor, / });
+  await expect(names.first()).toBeVisible();
+  const order = await names.evaluateAll((buttons) => buttons.map((button) => /, vendor, (.*?)(?=Example|$)/.exec(button.querySelector('.sr-only')!.textContent!)![1]!));
+  const ranks = order.map((words) => (/^(internal|sold)/.test(words) ? 0 : /not known/.test(words) ? 1 : /not in use/.test(words) ? 2 : 3));
+  expect(new Set(ranks)).toEqual(new Set([0, 1, 2, 3]));
+  expect(ranks, 'what we use or sell first').toEqual(ranks.toSorted());
+});
+test('an answer can be changed with its evidence', async ({ page, isMobile }, { project }) => {
+  await page.goto('/vendors/retired');
+  await page.getByRole('button', { name: /^Edit/ }).first().click();
+  await page.getByLabel('We use it', { exact: true }).selectOption({ label: 'Unknown' });
+  await page.getByLabel('Evidence that we use it').fill('Nobody could say on 2026-02-01');
+  await check(page, 'relationship-edit', isMobile, project.name);
+  await page.route('**/api/changes', (route) => route.fulfill({ json: { ok: true, id: 'retired', version: 2 } }));
+  const sent = page.waitForRequest('**/api/changes');
+  await page.getByLabel(/^Reason/).fill('Checked');
+  await page.getByRole('button', { name: 'Save' }).click();
+  expect((await sent).postDataJSON().patch).toEqual({ internal: 'unknown', internalEvidence: 'Nobody could say on 2026-02-01' });
+});

@@ -1,0 +1,38 @@
+# ReachMap behind Cloudflare Tunnel and Access. docs/docker.md has the steps.
+name: reachmap
+services:
+  reachmap:
+    image: reachmap:local
+    build: ..
+    env_file: .env
+    volumes: ["data:/data"]
+    networks: [tunnel]
+    # No port is published: only the tunnel reaches the app.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    mem_limit: 512m
+    pids_limit: 100
+    stop_grace_period: 15s
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    restart: unless-stopped
+  cloudflared:
+    image: docker.io/cloudflare/cloudflared:2026.12.0@sha256:a6be94f4f1c8099e26560097c16155037e23764ac60c1bfb1274a1bf3a01a096
+    command: tunnel --no-autoupdate run
+    environment: { TUNNEL_TOKEN_FILE: /tunnel_token }
+    # Not one of Compose's secrets: those can't get the label ("z") that a host with SELinux needs.
+    volumes: ["./tunnel_token:/tunnel_token:ro,z"]
+    # The user who owns the token file, so that nobody else needs to be able to read it.
+    user: "${TOKEN_OWNER:-1000:1000}"
+    depends_on: { reachmap: { condition: service_healthy } }
+    networks: [tunnel]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 100
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    restart: unless-stopped
+networks: { tunnel: {} }
+volumes: { data: {} }

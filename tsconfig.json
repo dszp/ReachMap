@@ -1,0 +1,11 @@
+{
+  // One project per runtime, so Worker, browser and Node globals cannot leak into each other.
+  // src/shared is checked in all three.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.worker.json" },
+    { "path": "./tsconfig.web.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.e2e.json" }
+  ]
+}

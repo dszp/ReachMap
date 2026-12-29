@@ -1,0 +1,57 @@
+{
+  "name": "reachmap",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "vmap": "cli/vmap.ts"
+  },
+  "scripts": {
+    "dev": "node tools/build-client.ts && X_LOCAL_EXPLORER=false X_LOCAL_OBSERVABILITY=false node tools/dev-server.ts",
+    "dev:agent": "node tools/build-client.ts && X_LOCAL_EXPLORER=false X_LOCAL_OBSERVABILITY=false node tools/dev-server.ts --agent",
+    "build": "node tools/build-client.ts && wrangler build",
+    "test": "node tools/build-client.ts --if-missing && vitest run",
+    "demo": "node tools/build-client.ts && node tools/demo.ts",
+    "screenshots": "node tools/build-client.ts && SCREENSHOTS=1 playwright test --config playwright.demo.config.ts",
+    "e2e": "node tools/build-client.ts && playwright test && playwright test --config playwright.demo.config.ts",
+    "typecheck": "node tools/build-client.ts --if-missing && tsc -b"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-table": "^9.3.7",
+    "@xyflow/react": "^13.1.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "0.5.2",
+    "lucide-react": "^1.95.0",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "write-excel-file": "4.1.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-plugin": "^1.170.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,37 @@
+node_modules/
+.superpowers/
+.claude/
+.agents/
+
+# Cloudflare: local state, secrets, and configs that hold real IDs
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+wrangler.real.jsonc
+
+# Built
+src/server/client.gen.ts
+dist/
+*.tsbuildinfo
+
+# Data exports and imports. Only migrations belong in git.
+*.xlsx
+*inventory*.json
+*backup*.json
+*.sql
+!/migrations/*.sql
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+.vitest/
+
+# Settings of your own server
+/docker/tunnel_token
+*.db
+*.db-wal
+*.db-shm
+*.db.partial

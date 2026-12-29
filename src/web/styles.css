@@ -1,0 +1,177 @@
+/* First, so that everything after it counts for more. */
+@import "@xyflow/react/dist/base.css";
+@import "tailwindcss" source("./");
+
+/* A print is always light, whatever the screen shows. */
+@custom-variant dark (@media screen and (prefers-color-scheme: dark));
+
+:root {
+  color-scheme: light;
+  --background: #f9f9f9;
+  --foreground: #191919;
+  --card: #ffffff;
+  --muted: #efefef;
+  --muted-foreground: #5c5c5c;
+  --border: #dcdcdc;
+  --input: #858585; /* 3:1, because the edge is what shows where a field is */
+  --primary: #191919;
+  --primary-foreground: #ffffff;
+  --link: #1558b0;
+  --destructive: #b3261e;
+  --notice: #b45f00;
+  --notice-surface: #fff3df;
+  --ring: #1558b0;
+
+  /* The dataviz categorical palette. Neighbors in this order, which is that of the levels, stay
+     apart for color-blind readers: its validate_palette.js passes for both modes. */
+  --admin: #ec4647;
+  --write: #6a4ce2;
+  --unknown: #f2a600;
+  --user-write: #ee7fac;
+  --read: #257de0;
+  --user-read: #f47230;
+  --sign-in: #00b894;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0b0b0b;
+    --foreground: #efefef;
+    --card: #191919;
+    --muted: #262626;
+    --muted-foreground: #a8a8a8;
+    --border: #333333;
+    --input: #757575;
+    --primary: #efefef;
+    --primary-foreground: #191919;
+    --link: #8ab8f5;
+    --destructive: #ff8a80;
+    --notice: #ffb74d;
+    --notice-surface: #33240d;
+    --ring: #8ab8f5;
+
+    --admin: #eb6263;
+    --write: #9887ef;
+    --unknown: #d28e05;
+    --user-write: #e24d8b;
+    --read: #338ced;
+    --user-read: #e76624;
+    --sign-in: #00a888;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
+  --color-destructive: var(--destructive);
+  --color-notice: var(--notice);
+  --color-notice-surface: var(--notice-surface);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); }
+  button, select, input[type="checkbox"], label { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  /* A field that gets the focus scrolls to a place under the banner, not behind it. */
+  html:has([data-slot="sticky-banner"]) { scroll-padding-top: 9rem; }
+  /* The page gets focus after a change of address, for screen readers. It isn't a control. */
+  main:focus, [role="dialog"]:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); padding: --spacing(4); }
+
+  .link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .link:hover { text-decoration-thickness: 2px; }
+  @media (width < 48rem) {
+    /* 44 px for a finger */
+    .link { display: inline-block; min-width: 2.75rem; padding-block: 0.625rem; }
+  }
+
+  .access-mark { display: inline-flex; padding: 2px; border-radius: var(--radius-sm); background: var(--hue); color: #191919; }
+  [data-level="admin"] { --hue: var(--admin); }
+  [data-level="write"] { --hue: var(--write); }
+  [data-level="unknown"] { --hue: var(--unknown); }
+  [data-level="user-write"] { --hue: var(--user-write); }
+  [data-level="read"] { --hue: var(--read); }
+  [data-level="user-read"] { --hue: var(--user-read); }
+  [data-level="sign-in"] { --hue: var(--sign-in); }
+  [data-level="neutral"] { --hue: var(--muted-foreground); }
+  @media not (prefers-color-scheme: dark) {
+    .access-mark:is([data-level="admin"], [data-level="write"], [data-level="read"]) { color: #ffffff; }
+  }
+
+  /* Permissions allow it, but nobody has seen it. A dashed line already means disabled. */
+  .striped, .striped-row { background: repeating-linear-gradient(135deg, var(--foreground) 0 2px, transparent 2px 5px) left / 6px 100% no-repeat var(--card); print-color-adjust: exact; }
+  .striped { border: 1px solid var(--input); border-left: 0; }
+
+  .sheet { animation: sheet-in 160ms ease-out; }
+
+  /* The way to the legend stays in view beside a long chart. The backup sign-in banner needs that place, if it is there. */
+  .chart-tools { position: sticky; top: 0; z-index: 5; background: var(--background); }
+  html:has([data-slot="sticky-banner"]) .chart-tools { position: static; }
+  html:not(:has([data-slot="sticky-banner"])):has(.chart-tools) { scroll-padding-top: 4.5rem; }
+
+  .chart .react-flow { --xy-background-color: transparent; color-scheme: inherit; }
+  /* One finger scrolls the page. MapChart.tsx gives two fingers to React Flow. */
+  .chart .react-flow__pane { touch-action: pan-y; }
+  .chart .react-flow__node button { touch-action: pan-y; }
+  .chart .react-flow__node button:focus-visible { outline-offset: -3px; }
+  .chart .react-flow__edge { cursor: pointer; }
+  /* 44 px for a finger */
+  .chart .react-flow__attribution { background: none; padding: 0; }
+  .chart .react-flow__attribution a { display: grid; place-content: center end; min-width: 6rem; height: 2.75rem; font-size: 0.75rem; color: var(--muted-foreground); text-decoration: underline; }
+}
+@keyframes sheet-in { from { opacity: 0; transform: translateY(1.5rem); } }
+
+@media print {
+  @page { margin: 15mm; }
+  :root {
+    --background: #ffffff; --foreground: #000000; --card: #ffffff; --muted: #ffffff; --muted-foreground: #000000; --border: #000000;
+    --link: #000000; --notice: #000000; --notice-surface: #ffffff; --destructive: #000000;
+  }
+  .access-mark { background: none; color: #000000 !important; border: 1px solid #000000; }
+  /* The page under a sheet is what prints. */
+  .sheet, [data-slot="sheet-overlay"] { display: none; }
+  /* Paper can't be tapped. */
+  .print-open::details-content { content-visibility: visible; display: block; height: auto; }
+  .breach-chart [data-level] { --hue: #000000; }
+  article, li, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+
+  /* The printed flowchart: a sheet of printSvg fills the space inside these margins. */
+  @page paper {
+    size: letter landscape; margin: 0.4in;
+    @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 8pt Arial, Helvetica, sans-serif; }
+  }
+  body:has(.paper) {
+    page: paper;
+    header { display: none; }
+    div:has(> main) { max-width: none; padding: 0; }
+    main { padding: 0; }
+    [data-slot="sticky-banner"] { display: none; }
+  }
+  .paper { display: block; margin: 0; }
+  .paper-sheet { break-after: page; break-inside: avoid; margin: 0; }
+  .paper-sheet img { display: block; width: 979px; height: 735px; max-width: none; border-radius: 0; }
+  .paper-table { break-after: page; font: 9pt/1.35 Arial, Helvetica, sans-serif; }
+  .paper > section:last-child > .paper-table { break-after: auto; }
+  /* A collapsed border is half outside of its table, and the edge of the page would cut that off. */
+  .paper-table table { width: calc(100% - 2px); margin: 0 1px; table-layout: fixed; border-collapse: collapse; }
+  .paper-table :is(th, td) { padding: 3pt 4pt; border: 0.5pt solid #000000; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .paper-table .long-row { break-inside: auto; }
+  .paper-table thead tr:first-child th { border: 0; padding: 0 0 4pt; font-weight: normal; }
+  .paper-table :is(thead, p) strong { display: block; font-size: 14pt; }
+}

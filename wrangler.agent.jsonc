@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // For `pnpm dev:agent` on this machine only. Never deploy it. Every value is made up.
+  // It is wrangler.dev.jsonc with another name, port and sign-in. A test compares the two. The
+  // database is the same, so `pnpm dev` shows what the agent changed.
+  "name": "vendor-map-agent",
+  // Checks the Host, then runs the real Worker.
+  "main": "src/hosts/cloudflare/dev.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  // Anyone who reaches the dev server is signed in, so only this machine may reach it.
+  // HTTPS because a browser then refuses any other name that points here: the certificate covers
+  // only localhost and 127.0.0.1. The Host check in dev.ts can be fooled (see its comment).
+  "dev": { "ip": "127.0.0.1", "port": 8788, "local_protocol": "https" },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  },
+  // Stands in for Cloudflare Access. This service token matches AGENT_TOKEN_ID below.
+  "access": {
+    "dev": {
+      "aud": "dev-app",
+      "identity": { "service_token_status": true, "service_token_id": "dev-agent.access" }
+    }
+  },
+  "vars": {
+    "ACCESS_AUD": "dev-app",
+    "MAIN_IDP_ID": "dev-main",
+    "ADMIN_GROUP_ID": "dev-admins",
+    "ADMIN_EMAIL": "alex@example.com",
+    "BACKUP_IDP_ID": "dev-backup",
+    "BACKUP_ADMIN_EMAIL": "owner@example.com",
+    "AGENT_TOKEN_ID": "dev-agent.access"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vendor-map-dev",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
