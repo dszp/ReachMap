@@ -32,6 +32,14 @@ The Worker and the database are called `vendor-map` in `wrangler.jsonc`, from be
 
 You don't need a Cloudflare account to run the app on your machine.
 
+### To run it on Cloudflare
+
+You need the **Workers Paid plan**, from $5 a month. The free plan allows 10 ms of processor time for each request. That isn't enough for the Excel export, and it can be too little for the map.
+
+The plan covers your whole Cloudflare account and raises the limits for all its Workers, not only for this app. If you already have it, you don't need a second subscription. Use above what the plan includes costs extra. Cloudflare sets the prices and limits and can change them: see its current [pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [limits](https://developers.cloudflare.com/workers/platform/limits/).
+
+You don't need this plan for the demo, or to run ReachMap [with Docker](docs/docker.md).
+
 ## Start the demo
 
 The demo runs on your machine, with a fictional company in a temporary database. You don't need an account anywhere.
@@ -433,7 +441,7 @@ pnpm wrangler d1 migrations apply DB --local
 Load no real data before step 5 has passed.
 
 1. Choose an address on a zone of your Cloudflare account, and choose the group at your identity provider that the administrators are in. Only the people in `ADMIN_EMAIL` can use the app as administrators.
-2. Get the paid Workers plan. Making a workbook takes more processor time than the free plan allows.
+2. Get the Workers Paid plan, if your account doesn't have it. [To run it on Cloudflare](#to-run-it-on-cloudflare) says why.
 3. Copy `wrangler.jsonc` to `wrangler.real.jsonc`, which Git ignores. Put in the route and the ID of a new D1 database. Apply the migrations, and deploy with an empty database and no `ACCESS_AUD`. Every address must answer 403, and there must be no `workers.dev` or preview address.
 4. In Cloudflare Access, create the application for this Worker, with a policy for the main sign-in, one for the backup sign-in and one for the service token of `vmap`. Require a second factor. Add no bypass rule.
 5. Set `ACCESS_AUD`, `MAIN_IDP_ID`, `ADMIN_GROUP_ID`, `ADMIN_EMAIL`, `BACKUP_IDP_ID`, `BACKUP_ADMIN_EMAIL`, `AGENT_TOKEN_ID` and `ACCESS_TEAM`, and deploy again. `AGENT_TOKEN_ID` is the client ID of the service token, which ends in `.access`, and not the ID that the API gives the token. `ACCESS_TEAM` is your team's address, such as `https://example.cloudflareaccess.com`. [Let other people in](#let-other-people-in) says how to add people with fewer rights. Then do the checks under [What only a release can confirm](SECURITY.md#what-only-a-release-can-confirm).

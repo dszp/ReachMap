@@ -239,7 +239,7 @@ Every other address outside `/api` returns the web app's files, to people and th
 - **A role without findings still sees text that repeats one,** such as in the notes, the steps to turn a connection off, or the reason for a change that set no finding.
 - **A person who is removed from a group, or gets a lower role, can keep the old one** until their session ends. See [Remove someone's access at once](#remove-someones-access-at-once).
 - **An exported or backed-up file is outside the app's control.** The app records that it was made, not where it went.
-- **Making a workbook needs more processor time than the free Workers plan allows.** It took 80 to 360 ms in a test, and the free plan allows 10 ms.
+- **Making a workbook needs more processor time than the free Workers plan allows.** It took 80 to 360 ms in a test. [README.md](README.md#to-run-it-on-cloudflare) has the plan that you need.
 - **The local server signs in everyone who can reach it.** It listens on this machine only. Its check against other websites can be fooled by someone who clicks past the certificate warning (`src/hosts/cloudflare/dev.ts`). The release doesn't contain it.
 - The app waits at most 2 seconds to record an access event. On an overloaded server, password manager details, backups and exports are then refused until it recovers. The log can then have an event for a request that was refused.
 
