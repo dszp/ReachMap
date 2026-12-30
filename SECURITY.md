@@ -266,8 +266,8 @@ For version 0.1.0:
 | Check | Result |
 | --- | --- |
 | `pnpm typecheck`, `pnpm build` | No errors |
-| `pnpm test` | 6,645 passed, in parts. The tests of the server run on both hosts |
-| `pnpm e2e` | 319 passed, 25 skipped |
+| `pnpm test` | 6,907 passed. The tests of the server run on both hosts |
+| `pnpm e2e` | 331 passed, 25 skipped |
 | `pnpm audit --prod` | No known vulnerabilities, and none in the development packages either |
 | `node tools/test-image.ts` | All 30 checks passed on the built image, with Podman and the demo's data |
 | `pnpm wrangler deploy --dry-run` | 574 KiB compressed, under the limit of 3 MB. The only binding is the database. The output has no static assets, no test data and no local-only code |

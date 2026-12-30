@@ -397,7 +397,7 @@ If a line starts with `NOT CHECKED`, LibreOffice or `pdftotext` isn't available,
 
 ### On GitHub
 
-`.github/workflows/image.yml` runs for each pull request, once a month, and when you start it by hand. In a public repository, it also runs for each push to `main`. It runs `pnpm typecheck` and `pnpm test`, builds the container image, runs `tools/test-image.ts` on it with Docker, and scans it. The scan fails if the image has a serious security problem that a newer package fixes. It doesn't run the browser tests.
+`.github/workflows/image.yml` runs for each pull request, once a month, and when you start it by hand. In a public repository, it also runs for each push to `main` and for each tag that starts with `v`. It runs `pnpm typecheck` and `pnpm test`, builds the container image, runs `tools/test-image.ts` on it with Docker, and scans it. The scan fails if the image has a serious security problem that a newer package fixes. It doesn't run the browser tests.
 
 The workflow can also publish the image to GitHub's registry, but **publishing is off**. To turn it on when the repository is public:
 
